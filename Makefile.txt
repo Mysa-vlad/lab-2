@@ -1,0 +1,21 @@
+# Компілятор
+CC = g++
+# Прапорці компіляції
+CFLAGS = -c -Wall
+
+all: calculator
+
+calculator: main.o libcalc.a
+	$(CC) main.o -L. -lcalc -o calculator.exe
+
+main.o: main.cpp
+	$(CC) $(CFLAGS) main.cpp
+
+libcalc.a: calculator.o
+	ar rcs libcalc.a calculator.o
+
+calculator.o: calculator.cpp
+	$(CC) $(CFLAGS) calculator.cpp
+
+clean:
+	del *.o *.a *.exe
